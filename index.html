@@ -1,0 +1,1106 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Barbería El Clásico — Cortes profesionales en Quito</title>
+    <meta name="description" content="Barbería El Clásico en Quito. Cortes modernos, afeitado clásico y atención personalizada. ¡Reserva tu cita ahora!">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Source+Sans+Pro:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css">
+    <style>
+        /* ========== RESET & BASE ========== */
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Source Sans Pro', sans-serif;
+            color: #1a1a1a;
+            background: #fafafa;
+            overflow-x: hidden;
+        }
+        img { max-width: 100%; height: auto; display: block; }
+        a { text-decoration: none; color: inherit; }
+        ul { list-style: none; }
+        .container {
+            max-width: 1140px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* ========== TYPOGRAPHY ========== */
+        h1, h2, h3, h4 {
+            font-family: 'Oswald', sans-serif;
+            text-transform: uppercase;
+            line-height: 1.1;
+        }
+        .section-title {
+            font-size: clamp(1.8rem, 4vw, 2.6rem);
+            text-align: center;
+            margin-bottom: 0.5rem;
+            letter-spacing: 1px;
+        }
+        .section-sub {
+            text-align: center;
+            font-size: 1.05rem;
+            color: #666;
+            margin-bottom: 3rem;
+            font-weight: 400;
+        }
+        .section-padding { padding: 5rem 0; }
+
+        /* ========== COLORS ========== */
+        :root {
+            --black: #0a0a0a;
+            --black-2: #111;
+            --red: #c41e3a;
+            --red-dark: #a0182f;
+            --white: #fff;
+            --gray: #f5f5f5;
+            --gray-dark: #333;
+            --text: #1a1a1a;
+            --text-light: #666;
+        }
+
+        /* ========== HEADER ========== */
+        .header {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            z-index: 1000;
+            background: var(--black);
+            padding: 0 20px;
+            height: 65px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 3px solid var(--red);
+            transition: box-shadow 0.3s;
+        }
+        .header.scrolled {
+            box-shadow: 0 2px 20px rgba(0,0,0,0.4);
+        }
+        .header-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .header-logo .logo-icon {
+            width: 38px; height: 38px;
+            background: var(--red);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            color: var(--white);
+            flex-shrink: 0;
+        }
+        .header-logo .logo-text {
+            font-family: 'Oswald', sans-serif;
+            font-size: 1.15rem;
+            font-weight: 600;
+            color: var(--white);
+            text-transform: uppercase;
+            line-height: 1.1;
+        }
+        .header-logo .logo-text small {
+            display: block;
+            font-family: 'Source Sans Pro', sans-serif;
+            font-size: 0.6rem;
+            font-weight: 300;
+            text-transform: none;
+            letter-spacing: 1px;
+            color: #999;
+        }
+        .nav { display: flex; align-items: center; gap: 8px; }
+        .nav a {
+            font-family: 'Oswald', sans-serif;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #ccc;
+            padding: 6px 10px;
+            transition: color 0.3s;
+            white-space: nowrap;
+        }
+        .nav a:hover { color: var(--red); }
+        .btn-reserve-nav {
+            background: var(--red);
+            color: var(--white) !important;
+            padding: 8px 16px !important;
+            border-radius: 3px;
+            font-size: 0.7rem !important;
+            transition: background 0.3s !important;
+        }
+        .btn-reserve-nav:hover { background: var(--red-dark) !important; color: #fff !important; }
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            background: none;
+            border: none;
+            padding: 5px;
+        }
+        .hamburger span {
+            width: 26px; height: 2px;
+            background: var(--white);
+            transition: 0.3s;
+            display: block;
+        }
+        .hamburger.active span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
+        .hamburger.active span:nth-child(2) { opacity: 0; }
+        .hamburger.active span:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); }
+
+        /* ========== HERO ========== */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            padding: 100px 20px 60px;
+            background:
+                linear-gradient(135deg, rgba(10,10,10,0.85) 0%, rgba(10,10,10,0.6) 100%),
+                url('https://images.unsplash.com/photo-1585747861115-7de8c6e5a2c7?w=1920&q=80') center/cover no-repeat;
+        }
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: 0; left: 0; right: 0;
+            height: 80px;
+            background: linear-gradient(to top, #fafafa, transparent);
+        }
+        .hero-content { position: relative; z-index: 1; max-width: 700px; }
+        .hero-badge {
+            display: inline-block;
+            background: var(--red);
+            color: var(--white);
+            font-family: 'Oswald', sans-serif;
+            font-size: 0.75rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            padding: 6px 18px;
+            margin-bottom: 1.5rem;
+        }
+        .hero h1 {
+            font-size: clamp(2.8rem, 8vw, 5rem);
+            color: var(--white);
+            margin-bottom: 1rem;
+            letter-spacing: 2px;
+        }
+        .hero h1 span { color: var(--red); }
+        .hero p {
+            font-size: clamp(1rem, 2vw, 1.15rem);
+            color: #ccc;
+            margin-bottom: 2rem;
+            font-weight: 300;
+        }
+        .btn-primary {
+            display: inline-block;
+            background: var(--red);
+            color: var(--white);
+            font-family: 'Oswald', sans-serif;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            padding: 14px 36px;
+            border: none;
+            border-radius: 3px;
+            cursor: pointer;
+            transition: background 0.3s, transform 0.2s;
+        }
+        .btn-primary:hover { background: var(--red-dark); transform: translateY(-2px); }
+
+        /* ========== SECTION (general) ========== */
+        .section-dark {
+            background: var(--black);
+            color: var(--white);
+        }
+        .section-dark .section-sub { color: #999; }
+        .section-gray { background: var(--gray); }
+
+        /* ========== SERVICIOS ========== */
+        .servicios-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+        .service-card {
+            background: var(--white);
+            border-radius: 6px;
+            padding: 2rem 1.5rem;
+            text-align: center;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.06);
+            transition: transform 0.3s, box-shadow 0.3s;
+            border-bottom: 3px solid transparent;
+        }
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+            border-bottom-color: var(--red);
+        }
+        .service-card .icon {
+            width: 60px; height: 60px;
+            margin: 0 auto 1rem;
+            background: var(--gray);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: var(--red);
+        }
+        .service-card h3 {
+            font-size: 1.1rem;
+            margin-bottom: 0.4rem;
+            text-transform: uppercase;
+        }
+        .service-card p {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            margin-bottom: 0.8rem;
+            line-height: 1.5;
+        }
+        .service-card .price {
+            font-family: 'Oswald', sans-serif;
+            font-size: 1.3rem;
+            color: var(--red);
+            font-weight: 600;
+        }
+
+        /* ========== GALERIA ========== */
+        .galeria-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 0.8rem;
+        }
+        .galeria-item {
+            position: relative;
+            border-radius: 6px;
+            overflow: hidden;
+            cursor: pointer;
+            aspect-ratio: 1 / 1;
+        }
+        .galeria-item img {
+            width: 100%; height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+        .galeria-item:hover img { transform: scale(1.08); }
+        .galeria-item .overlay {
+            position: absolute;
+            bottom: 0; left: 0; right: 0;
+            padding: 1.5rem 1rem 1rem;
+            background: linear-gradient(to top, rgba(0,0,0,0.7), transparent);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        .galeria-item:hover .overlay { opacity: 1; }
+        .galeria-item .overlay span {
+            color: var(--white);
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        /* ========== BARBEROS ========== */
+        .barberos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+        .barbero-card {
+            text-align: center;
+            background: var(--black-2);
+            border-radius: 8px;
+            overflow: hidden;
+            transition: transform 0.3s;
+        }
+        .barbero-card:hover { transform: translateY(-5px); }
+        .barbero-card .photo {
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            object-fit: cover;
+        }
+        .barbero-card .info {
+            padding: 1.2rem 1rem 1.5rem;
+        }
+        .barbero-card h3 {
+            font-size: 1.1rem;
+            margin-bottom: 0.3rem;
+        }
+        .barbero-card .especialidad {
+            font-size: 0.85rem;
+            color: var(--red);
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+        .barbero-card .desc {
+            font-size: 0.88rem;
+            color: #999;
+            line-height: 1.5;
+        }
+
+        /* ========== RESERVA ========== */
+        .reserva-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: start;
+        }
+        .reserva-info h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+        .reserva-info p {
+            color: #999;
+            line-height: 1.7;
+            margin-bottom: 1.5rem;
+        }
+        .reserva-info .info-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 1rem;
+            color: #ccc;
+        }
+        .reserva-info .info-item i {
+            width: 20px;
+            color: var(--red);
+            font-size: 1.1rem;
+        }
+        .form-group { margin-bottom: 1rem; }
+        .form-group label {
+            display: block;
+            font-family: 'Oswald', sans-serif;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 5px;
+            color: #ccc;
+        }
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1px solid #333;
+            border-radius: 4px;
+            font-family: 'Source Sans Pro', sans-serif;
+            font-size: 0.95rem;
+            background: #1a1a1a;
+            color: var(--white);
+            transition: border-color 0.3s;
+        }
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--red);
+        }
+        .form-group select option { background: #1a1a1a; }
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+        .btn-submit {
+            width: 100%;
+            padding: 14px;
+            background: var(--red);
+            color: var(--white);
+            font-family: 'Oswald', sans-serif;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        .btn-submit:hover { background: var(--red-dark); }
+
+        /* ========== TESTIMONIOS ========== */
+        .testimonios-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+        .testimonio-card {
+            background: var(--white);
+            border-radius: 8px;
+            padding: 1.8rem;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.06);
+            position: relative;
+        }
+        .testimonio-card::before {
+            content: '\201C';
+            font-size: 4rem;
+            font-family: serif;
+            color: var(--red);
+            opacity: 0.2;
+            position: absolute;
+            top: 5px; left: 15px;
+            line-height: 1;
+        }
+        .testimonio-card .stars {
+            color: #f5a623;
+            margin-bottom: 0.8rem;
+            font-size: 0.9rem;
+        }
+        .testimonio-card blockquote {
+            font-size: 0.92rem;
+            line-height: 1.6;
+            color: #444;
+            margin-bottom: 1rem;
+            font-style: italic;
+        }
+        .testimonio-card .author {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .testimonio-card .author img {
+            width: 40px; height: 40px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+        .testimonio-card .author strong {
+            font-size: 0.9rem;
+            color: var(--black);
+        }
+
+        /* ========== UBICACION ========== */
+        .ubicacion-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+        .ubicacion-map {
+            background: #ddd;
+            border-radius: 8px;
+            overflow: hidden;
+            min-height: 280px;
+        }
+        .ubicacion-map iframe {
+            width: 100%; height: 100%;
+            min-height: 280px;
+            border: 0;
+        }
+        .ubicacion-info h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+        }
+        .ubicacion-info .info-block {
+            display: flex;
+            gap: 14px;
+            margin-bottom: 1.2rem;
+        }
+        .ubicacion-info .info-block i {
+            color: var(--red);
+            font-size: 1.1rem;
+            width: 20px;
+            margin-top: 3px;
+        }
+        .ubicacion-info .info-block div strong {
+            display: block;
+            font-family: 'Oswald', sans-serif;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 3px;
+        }
+        .ubicacion-info .info-block div p {
+            font-size: 0.92rem;
+            color: var(--text-light);
+            line-height: 1.5;
+        }
+
+        /* ========== FOOTER ========== */
+        .footer {
+            background: var(--black);
+            color: #999;
+            text-align: center;
+            padding: 2.5rem 20px;
+            border-top: 3px solid var(--red);
+        }
+        .footer .social {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 1.2rem;
+        }
+        .footer .social a {
+            width: 40px; height: 40px;
+            border: 1px solid #333;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #999;
+            transition: 0.3s;
+            font-size: 1rem;
+        }
+        .footer .social a:hover {
+            border-color: var(--red);
+            color: var(--red);
+        }
+        .footer p {
+            font-size: 0.85rem;
+            margin-bottom: 0.3rem;
+        }
+        .footer .credit {
+            font-size: 0.78rem;
+            color: #666;
+            margin-top: 0.5rem;
+            padding-top: 1rem;
+            border-top: 1px solid #222;
+        }
+        .footer .credit a { color: var(--red); }
+
+        /* ========== WHATSAPP FLOATING ========== */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 999;
+            width: 56px;
+            height: 56px;
+            background: #25D366;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: 1.6rem;
+            box-shadow: 0 4px 15px rgba(37, 211, 102, 0.4);
+            transition: transform 0.3s, box-shadow 0.3s;
+            animation: pulse-whatsapp 2s infinite;
+        }
+        .whatsapp-float:hover {
+            transform: scale(1.08);
+            box-shadow: 0 6px 25px rgba(37, 211, 102, 0.5);
+        }
+        @keyframes pulse-whatsapp {
+            0% { box-shadow: 0 4px 15px rgba(37, 211, 102, 0.4); }
+            50% { box-shadow: 0 4px 25px rgba(37, 211, 102, 0.7); }
+            100% { box-shadow: 0 4px 15px rgba(37, 211, 102, 0.4); }
+        }
+        .whatsapp-float span {
+            display: none;
+        }
+
+        /* ========== TOAST ========== */
+        .toast {
+            position: fixed;
+            top: 80px;
+            left: 50%;
+            transform: translateX(-50%) translateY(-100px);
+            background: var(--black);
+            color: var(--white);
+            padding: 1rem 2rem;
+            border-radius: 6px;
+            font-family: 'Oswald', sans-serif;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            z-index: 9999;
+            opacity: 0;
+            transition: opacity 0.4s, transform 0.4s;
+            border-left: 4px solid var(--red);
+            pointer-events: none;
+        }
+        .toast.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        /* ========== RESPONSIVE ========== */
+        @media (max-width: 768px) {
+            .hamburger { display: flex; }
+            .nav {
+                position: fixed;
+                top: 65px; left: 0; right: 0;
+                background: var(--black);
+                flex-direction: column;
+                padding: 1rem 20px 1.5rem;
+                gap: 5px;
+                transform: translateY(-100%);
+                opacity: 0;
+                pointer-events: none;
+                transition: 0.3s;
+                border-bottom: 2px solid var(--red);
+            }
+            .nav.open {
+                transform: translateY(0);
+                opacity: 1;
+                pointer-events: all;
+            }
+            .nav a {
+                font-size: 0.9rem;
+                padding: 10px 0;
+                width: 100%;
+                text-align: center;
+            }
+            .btn-reserve-nav {
+                width: 100% !important;
+                text-align: center !important;
+                margin-top: 5px;
+            }
+            .reserva-wrapper,
+            .ubicacion-content {
+                grid-template-columns: 1fr;
+            }
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            .galeria-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .servicios-grid {
+                grid-template-columns: 1fr;
+            }
+            .section-padding { padding: 3.5rem 0; }
+        }
+
+        @media (min-width: 769px) and (max-width: 1023px) {
+            .galeria-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            .servicios-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== TOAST ===== -->
+    <div class="toast" id="toast">¡Cita confirmada! Te contactaremos pronto.</div>
+
+    <!-- ===== HEADER ===== -->
+    <header class="header" id="header">
+        <a href="#hero" class="header-logo">
+            <div class="logo-icon"><i class="fas fa-cut"></i></div>
+            <div class="logo-text">
+                Barbería El Clásico
+                <small>TRADICIÓN Y ESTILO</small>
+            </div>
+        </a>
+
+        <button class="hamburger" id="hamburger" aria-label="Menú">
+            <span></span><span></span><span></span>
+        </button>
+
+        <nav class="nav" id="nav">
+            <a href="#hero" data-nav>Inicio</a>
+            <a href="#servicios" data-nav>Servicios</a>
+            <a href="#galeria" data-nav>Galería</a>
+            <a href="#reserva" data-nav>Reservas</a>
+            <a href="#contacto" data-nav>Contacto</a>
+            <a href="#reserva" class="btn-reserve-nav" data-nav>
+                <i class="fas fa-calendar-check"></i> Reservar Cita
+            </a>
+        </nav>
+    </header>
+
+    <!-- ===== HERO ===== -->
+    <section class="hero" id="hero">
+        <div class="hero-content" data-aos="fade-up">
+            <div class="hero-badge">Desde 2015 en Quito</div>
+            <h1>Barbería <span>El Clásico</span></h1>
+            <h1 style="font-size:clamp(1.6rem,4vw,2.4rem);color:var(--white);margin-top:-0.5rem">— El corte que buscabas —</h1>
+            <p>Cortes profesionales · Afeitado clásico · Atención personalizada</p>
+            <a href="#reserva" class="btn-primary">
+                <i class="fas fa-calendar-check"></i> Reservar mi cita ahora
+            </a>
+        </div>
+    </section>
+
+    <!-- ===== SERVICIOS ===== -->
+    <section class="section-padding" id="servicios">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up">Nuestros Servicios</h2>
+            <p class="section-sub" data-aos="fade-up" data-aos-delay="100">
+                Cortes modernos y técnicas clásicas para el hombre que cuida su imagen
+            </p>
+
+            <div class="servicios-grid">
+                <div class="service-card" data-aos="flip-up" data-aos-delay="0">
+                    <div class="icon"><i class="fas fa-cut"></i></div>
+                    <h3>Corte de Cabello</h3>
+                    <p>Corte moderno con tijera y máquina, incluye lavado y styling</p>
+                    <div class="price">$X</div>
+                </div>
+                <div class="service-card" data-aos="flip-up" data-aos-delay="100">
+                    <div class="icon"><i class="fas fa-hand-holding-water"></i></div>
+                    <h3>Afeitado Clásico</h3>
+                    <p>Afeitado tradicional con navaja, toalla caliente y bálsamo</p>
+                    <div class="price">$X</div>
+                </div>
+                <div class="service-card" data-aos="flip-up" data-aos-delay="200">
+                    <div class="icon"><i class="fas fa-user-check"></i></div>
+                    <h3>Corte + Barba</h3>
+                    <p>Combo completo de corte y arreglo de barba con delineado</p>
+                    <div class="price">$X</div>
+                </div>
+                <div class="service-card" data-aos="flip-up" data-aos-delay="300">
+                    <div class="icon"><i class="fas fa-palette"></i></div>
+                    <h3>Tinte / Decoloración</h3>
+                    <p>Tinte profesional o decoloración masculina con productos premium</p>
+                    <div class="price">$X</div>
+                </div>
+                <div class="service-card" data-aos="flip-up" data-aos-delay="400">
+                    <div class="icon"><i class="fas fa-spa"></i></div>
+                    <h3>Tratamiento Capilar</h3>
+                    <p>Hidratación profunda, nutrición y tratamiento anticaída</p>
+                    <div class="price">$X</div>
+                </div>
+                <div class="service-card" data-aos="flip-up" data-aos-delay="500">
+                    <div class="icon"><i class="fas fa-child"></i></div>
+                    <h3>Corte Infantil</h3>
+                    <p>Corte para niños hasta 12 años, ambiente seguro y divertido</p>
+                    <div class="price">$X</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== GALERIA ===== -->
+    <section class="section-padding section-gray" id="galeria">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up">Galería de Trabajos</h2>
+            <p class="section-sub" data-aos="fade-up" data-aos-delay="100">
+                Nuestros mejores cortes y estilos
+            </p>
+
+            <div class="galeria-grid">
+                <div class="galeria-item" data-aos="zoom-in" data-aos-delay="0">
+                    <img src="https://images.unsplash.com/photo-1596728325488-58c87691e9af?w=600&q=80" alt="Corte fade degradado" loading="lazy">
+                    <div class="overlay"><span>Fade degradado</span></div>
+                </div>
+                <div class="galeria-item" data-aos="zoom-in" data-aos-delay="100">
+                    <img src="https://images.unsplash.com/photo-1599351431202-1e0f1e8b0c5b?w=600&q=80" alt="Corte clásico" loading="lazy">
+                    <div class="overlay"><span>Corte clásico</span></div>
+                </div>
+                <div class="galeria-item" data-aos="zoom-in" data-aos-delay="200">
+                    <img src="https://images.unsplash.com/photo-1560869713-da86de4e4a7e?w=600&q=80" alt="Arreglo de barba" loading="lazy">
+                    <div class="overlay"><span>Arreglo de barba</span></div>
+                </div>
+                <div class="galeria-item" data-aos="zoom-in" data-aos-delay="300">
+                    <img src="https://images.unsplash.com/photo-1567894340315-735d7c361db7?w=600&q=80" alt="Corte moderno" loading="lazy">
+                    <div class="overlay"><span>Corte moderno</span></div>
+                </div>
+                <div class="galeria-item" data-aos="zoom-in" data-aos-delay="400">
+                    <img src="https://images.unsplash.com/photo-1621607512214-68297480165e?w=600&q=80" alt="Diseño de barba" loading="lazy">
+                    <div class="overlay"><span>Diseño de barba</span></div>
+                </div>
+                <div class="galeria-item" data-aos="zoom-in" data-aos-delay="500">
+                    <img src="https://images.unsplash.com/photo-1634302086883-5f6940e8ae45?w=600&q=80" alt="Styling y peinado" loading="lazy">
+                    <div class="overlay"><span>Styling & peinado</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== BARBEROS ===== -->
+    <section class="section-padding section-dark" id="barberos">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up">Nuestros Barberos</h2>
+            <p class="section-sub" data-aos="fade-up" data-aos-delay="100">
+                Conoce al equipo que hará lucir tu mejor estilo
+            </p>
+
+            <div class="barberos-grid">
+                <div class="barbero-card" data-aos="fade-up" data-aos-delay="0">
+                    <img class="photo" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&q=80" alt="Carlos Mendoza" loading="lazy">
+                    <div class="info">
+                        <h3>Carlos Mendoza</h3>
+                        <div class="especialidad">Maestro Barbero</div>
+                        <p class="desc">Especialista en cortes clásicos y afeitado tradicional. 12 años de experiencia transformando estilos.</p>
+                    </div>
+                </div>
+                <div class="barbero-card" data-aos="fade-up" data-aos-delay="150">
+                    <img class="photo" src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=400&q=80" alt="Andrés Rivera" loading="lazy">
+                    <div class="info">
+                        <h3>Andrés Rivera</h3>
+                        <div class="especialidad">Barber Estilista</div>
+                        <p class="desc">Especialista en fades, degradados y tendencias modernas. 8 años creando estilos urbanos.</p>
+                    </div>
+                </div>
+                <div class="barbero-card" data-aos="fade-up" data-aos-delay="300">
+                    <img class="photo" src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=400&q=80" alt="David Torres" loading="lazy">
+                    <div class="info">
+                        <h3>David Torres</h3>
+                        <div class="especialidad">Barber Stylist</div>
+                        <p class="desc">Experto en diseño de barba, tratamientos capilares y styling. 6 años de perfección en detalles.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== RESERVA ===== -->
+    <section class="section-padding section-dark" id="reserva" style="border-top:1px solid #222">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up">Reserva tu Cita</h2>
+            <p class="section-sub" data-aos="fade-up" data-aos-delay="100">
+                Cuida tu imagen con los mejores. Agenda hoy mismo.
+            </p>
+
+            <div class="reserva-wrapper">
+                <div class="reserva-info" data-aos="fade-right">
+                    <h3>Agenda con nosotros</h3>
+                    <p>
+                        En Barbería El Clásico cada corte es una experiencia. Atención personalizada,
+                        productos premium y un ambiente único en el corazón de Quito.
+                    </p>
+                    <div class="info-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>Av. República y Amazonas, Centro Comercial El Jardín, Local 23</span>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-phone"></i>
+                        <span>098 907 7755</span>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-clock"></i>
+                        <span>Lun - Sáb: 9:00 AM - 8:00 PM | Dom: Cerrado</span>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-envelope"></i>
+                        <span>info@barberiaelclasico.com</span>
+                    </div>
+                </div>
+
+                <form id="formReserva" data-aos="fade-left">
+                    <div class="form-group">
+                        <label for="reserva-nombre">Nombre Completo</label>
+                        <input type="text" id="reserva-nombre" placeholder="Tu nombre" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="reserva-tel">Teléfono</label>
+                        <input type="tel" id="reserva-tel" placeholder="099 XXX XXXX" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="reserva-servicio">Servicio</label>
+                        <select id="reserva-servicio" required>
+                            <option value="">Selecciona un servicio</option>
+                            <option value="Corte de Cabello">Corte de Cabello - $X</option>
+                            <option value="Afeitado Clásico">Afeitado Clásico - $X</option>
+                            <option value="Corte + Barba">Corte + Barba - $X</option>
+                            <option value="Tinte / Decoloración">Tinte / Decoloración - $X</option>
+                            <option value="Tratamiento Capilar">Tratamiento Capilar - $X</option>
+                            <option value="Corte Infantil">Corte Infantil - $X</option>
+                        </select>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="reserva-fecha">Fecha</label>
+                            <input type="date" id="reserva-fecha" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="reserva-hora">Hora</label>
+                            <input type="time" id="reserva-hora" required>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn-submit">
+                        <i class="fas fa-calendar-check"></i> Confirmar Cita
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== TESTIMONIOS ===== -->
+    <section class="section-padding" id="testimonios">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up">Lo que dicen nuestros clientes</h2>
+            <p class="section-sub" data-aos="fade-up" data-aos-delay="100">
+                La opinión de quienes ya confían en nosotros
+            </p>
+
+            <div class="testimonios-grid">
+                <div class="testimonio-card" data-aos="fade-up" data-aos-delay="0">
+                    <div class="stars">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <blockquote>
+                        "El mejor corte de mi vida. Carlos sabe exactamente lo que hace, solo dile lo que quieres y te sorprende el resultado. Super recomendado."
+                    </blockquote>
+                    <div class="author">
+                        <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100&q=80" alt="Juan Pablo" loading="lazy">
+                        <strong>Juan Pablo M.</strong>
+                    </div>
+                </div>
+                <div class="testimonio-card" data-aos="fade-up" data-aos-delay="150">
+                    <div class="stars">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <blockquote>
+                        "Desde que fui a El Clásico no voy a otro lado. El afeitado con navaja es una experiencia única. Ambiente increíble."
+                    </blockquote>
+                    <div class="author">
+                        <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=100&q=80" alt="Andrés G." loading="lazy">
+                        <strong>Andrés G.</strong>
+                    </div>
+                </div>
+                <div class="testimonio-card" data-aos="fade-up" data-aos-delay="300">
+                    <div class="stars">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <blockquote>
+                        "Mi hijo desde los 5 años se corta aquí. Son pacientes con los niños y siempre salen felices. El trato es excelente."
+                    </blockquote>
+                    <div class="author">
+                        <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&q=80" alt="María Fernanda" loading="lazy">
+                        <strong>María Fernanda L.</strong>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== UBICACION ===== -->
+    <section class="section-padding section-gray" id="contacto">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up">Ubicación y Contacto</h2>
+            <p class="section-sub" data-aos="fade-up" data-aos-delay="100">
+                Visítanos o contáctanos por cualquiera de nuestros canales
+            </p>
+
+            <div class="ubicacion-content">
+                <div class="ubicacion-map" data-aos="fade-right">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3989.7911816050667!2d-78.4909297!3d-0.1806531!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x91d59aba3e3b1f6b%3A0x4e4b5e8a7f5f3a0f!2sAv.%20Rep%C3%BAblica%20y%20Amazonas%2C%20Quito!5e0!3m2!1ses!2sec!4v1" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                </div>
+
+                <div class="ubicacion-info" data-aos="fade-left">
+                    <h3>Barbería El Clásico</h3>
+                    <div class="info-block">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div>
+                            <strong>Dirección</strong>
+                            <p>Av. República y Amazonas, Centro Comercial El Jardín, Local 23, Quito</p>
+                        </div>
+                    </div>
+                    <div class="info-block">
+                        <i class="fas fa-phone"></i>
+                        <div>
+                            <strong>Teléfono</strong>
+                            <p>098 907 7755</p>
+                        </div>
+                    </div>
+                    <div class="info-block">
+                        <i class="fas fa-clock"></i>
+                        <div>
+                            <strong>Horario</strong>
+                            <p>Lunes a Sábado: 9:00 AM - 8:00 PM<br>Domingo: Cerrado</p>
+                        </div>
+                    </div>
+                    <div class="info-block">
+                        <i class="fas fa-envelope"></i>
+                        <div>
+                            <strong>Email</strong>
+                            <p>info@barberiaelclasico.com</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="footer">
+        <div class="social">
+            <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="https://wa.me/593989077755" target="_blank" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+            <a href="#" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+        </div>
+        <p>&copy; 2026 Barbería El Clásico — Todos los derechos reservados</p>
+        <div class="credit">
+            Diseñado por <a href="#">Desarrollo Publicitario</a> &amp; <a href="#">JC Web Studio</a>
+        </div>
+    </footer>
+
+    <!-- ===== WHATSAPP FLOATING ===== -->
+    <a href="https://wa.me/593989077755?text=¡Hola!%20Quiero%20agendar%20una%20cita%20en%20Barbería%20El%20Clásico" target="_blank" class="whatsapp-float" aria-label="WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- ===== SCRIPTS ===== -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        // Init AOS
+        AOS.init({
+            duration: 700,
+            once: true,
+            offset: 60,
+            easing: 'ease-out-cubic'
+        });
+
+        // Hamburger menu
+        const hamburger = document.getElementById('hamburger');
+        const nav = document.getElementById('nav');
+        const navLinks = document.querySelectorAll('[data-nav]');
+
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('active');
+            nav.classList.toggle('open');
+            document.body.style.overflow = nav.classList.contains('open') ? 'hidden' : '';
+        });
+
+        navLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                hamburger.classList.remove('active');
+                nav.classList.remove('open');
+                document.body.style.overflow = '';
+            });
+        });
+
+        // Header shadow on scroll
+        const header = document.getElementById('header');
+        window.addEventListener('scroll', () => {
+            header.classList.toggle('scrolled', window.scrollY > 50);
+        });
+
+        // Set min date for reserva
+        const fechaInput = document.getElementById('reserva-fecha');
+        if (fechaInput) {
+            const today = new Date().toISOString().split('T')[0];
+            fechaInput.setAttribute('min', today);
+        }
+
+        // Form submit
+        document.getElementById('formReserva').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const nombre = document.getElementById('reserva-nombre').value.trim();
+            const servicio = document.getElementById('reserva-servicio').value;
+            const fecha = document.getElementById('reserva-fecha').value;
+            const hora = document.getElementById('reserva-hora').value;
+
+            if (!nombre || !servicio || !fecha || !hora) return;
+
+            const toast = document.getElementById('toast');
+            toast.textContent = '¡Cita confirmada! Te esperamos el ' + fecha + ' a las ' + hora;
+            toast.classList.add('show');
+
+            setTimeout(() => toast.classList.remove('show'), 4500);
+            this.reset();
+        });
+    </script>
+</body>
+</html>
